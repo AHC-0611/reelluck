@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="https://pixelpantry.vercel.app/pp-sync.js" data-game="reelluck"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Reel Luck</title>
@@ -15,7 +14,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Pixelify Sans',system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer}
 h1,h2,h3,.px{font-family:Silkscreen,'Pixelify Sans',monospace;font-weight:700;line-height:1.05;margin:0}
-.wrap{max-width:1100px;margin:0 auto;padding:12px 16px 32px}
+.wrap{max-width:none;margin:0;padding:8px 12px 10px;height:100vh;height:100dvh;display:flex;flex-direction:column}
 .btn{background:var(--pan2);border:3px solid var(--line);box-shadow:0 4px 0 #05060f;padding:8px 14px;min-height:44px}
 .btn:active{transform:translateY(2px);box-shadow:0 2px 0 #05060f}.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .btn.go{background:#2f8a4a;border-color:#5fd068}.btn.gold{background:#a8701a;border-color:var(--gold)}.btn[disabled]{opacity:.45;cursor:not-allowed}
@@ -26,8 +25,8 @@ h1,h2,h3,.px{font-family:Silkscreen,'Pixelify Sans',monospace;font-weight:700;li
 <div class="wrap">
 
 <style>
-.top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:10px}
-.top h1{font-size:clamp(30px,5vw,46px);color:var(--gold);text-shadow:3px 3px 0 #b04a1a,6px 6px 0 #05060f}
+.top{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;margin-bottom:8px;flex:none}
+.top h1{font-size:clamp(24px,3.4vw,38px);color:var(--gold);text-shadow:3px 3px 0 #b04a1a,6px 6px 0 #05060f}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{background:var(--pan);border:2px solid var(--line);padding:4px 10px;font-size:14px;white-space:nowrap}
 .coin{font-size:18px;color:var(--gold)}
@@ -46,13 +45,13 @@ h1,h2,h3,.px{font-family:Silkscreen,'Pixelify Sans',monospace;font-weight:700;li
 </header>
 
 <style>
-.stage{position:relative;border:4px solid #05060f;box-shadow:0 0 0 4px var(--line),0 10px 0 4px #05060f;background:#000;touch-action:none;user-select:none;-webkit-user-select:none}
-.stage canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges;cursor:pointer}
+.stage{position:relative;flex:1 1 auto;min-height:0;align-self:center;width:100%;border:4px solid #05060f;box-shadow:0 0 0 4px var(--line),0 10px 0 4px #05060f;background:#000;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;cursor:pointer}
 .banner{position:absolute;left:50%;top:5%;transform:translate(-50%,-10px);opacity:0;pointer-events:none;font-family:Silkscreen,monospace;font-weight:700;font-size:clamp(16px,3.2vw,30px);text-align:center;text-shadow:3px 3px 0 #05060f;transition:opacity .25s,transform .25s;white-space:nowrap}
 .banner.on{opacity:1;transform:translate(-50%,0)}
 .rb{background:linear-gradient(90deg,#ff4d4d,#ffb020,#fff04a,#5fd068,#4ad8ff,#8a6aff,#ff5ad8,#ff4d4d);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:rb 1.6s linear infinite;text-shadow:none!important}
 @keyframes rb{to{background-position:200% 0}}
-.bar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:18px}
+.bar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:12px;flex:none}
 .bar .btn{font-family:Silkscreen,monospace;font-size:14px;padding:8px 4px}
 .bar b{color:var(--gold);font-weight:700}
 .tut{position:absolute;left:10px;bottom:34px;max-width:min(390px,78%);background:rgba(12,15,34,.95);border:3px solid var(--gold);box-shadow:0 4px 0 #05060f;padding:10px 12px;font-size:14px;line-height:1.4;z-index:2;cursor:default}
@@ -63,7 +62,7 @@ h1,h2,h3,.px{font-family:Silkscreen,'Pixelify Sans',monospace;font-weight:700;li
 .boot[hidden]{display:none}
 .boot canvas{width:min(100%,calc((100vh - 120px)*16/9));height:auto;image-rendering:pixelated;border:4px solid #05060f;box-shadow:0 0 0 4px #15529c}
 .ctl{position:absolute;left:8px;right:8px;bottom:8px;display:flex;justify-content:flex-start;gap:6px;pointer-events:none}.ctl .btn{pointer-events:auto;min-height:40px;padding:4px 12px;font-family:Silkscreen,monospace;font-size:13px;opacity:.92}.ctl .btn[hidden]{display:none}#bNet{margin-left:auto}
-.help{color:var(--dim);font-size:14px;margin:12px 0 0;text-align:center}
+.help{display:none}
 @media(max-width:560px){.bar{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <main class="stage" id="stage">
@@ -147,7 +146,13 @@ h1,h2,h3,.px{font-family:Silkscreen,'Pixelify Sans',monospace;font-weight:700;li
 <script>
 {
 const $=i=>document.getElementById(i);
-const C=$('cv'),X=C.getContext('2d'),W=384,H=216,WY=96;let FL=WY+240,CAM=0;
+const C=$('cv'),X=C.getContext('2d'),H=216,WY=96;let W=384;
+function fitStage(){const st=$('stage');st.style.width='';st.style.height='';st.style.flex='';const r=st.getBoundingClientRect(),bw=8,aw=Math.max(1,r.width-bw),ah=Math.max(1,r.height-bw);
+ let nw=Math.round(H*aw/ah);
+ if(nw<320){nw=320;st.style.flex='none';st.style.height=Math.round(aw*H/nw+bw)+'px'}
+ if(nw>720){nw=720;st.style.width=Math.round(ah*nw/H+bw)+'px'}
+ if(nw!==W||C.width!==nw){W=nw;C.width=W;C.height=H;X.imageSmoothingEnabled=false;try{if(S&&S.bxp)S.bxp=Math.max(130,Math.min(W-30,S.bxp))}catch(e){}}}
+fitStage();addEventListener('resize',()=>fitStage());let FL=WY+240,CAM=0;
 X.imageSmoothingEnabled=false;
 const KEY='reel-luck-v1';
 
@@ -332,18 +337,10 @@ const LOC=[
 ['merserp','Poseidon Serpent',4,58000,800,'long','#2a6aa8','#ffd04a','#a8e0ff'],
 ['sphinx','Sea Sphinx',5,320000,2000,'gator','#d8b070','#fff0c0','#8a6a3a'],
 ['trident','Trident of the Deep',6,2000000,60,'anchor','#ffd34a','#fff0a0','#c8900a'],
-['krakenk','The Kraken King',6,12000000,80000,'giant','#1a5a6a','#8ad0c0','#0a3a48','',{y:'#ffd400',m:'#3a0612',w:'#f4f0e3'},1]]},
-{n:'Pixel Pond',secret:true,dep:320,boat:99,sky:['#2a1d4a','#b46bff'],water:'#6a4ad0',deep:'#160e30',foam:'#ff8ad8',floor:'#3a2a6a',weed:'#ffcc33',fish:[
-['pxminnow','Pixel Minnow',0,120,.1,'fish','#b46bff','#ff8ad8','#7a3ad0'],
-['bitbass','Bit Bass',1,320,.8,'fish','#2f8fd8','#8ab4ff','#1a3a8a'],
-['candycarp','Candy Carp',2,900,2.4,'round','#ff8ad8','#fff6a0','#e8344e'],
-['gumjelly','Gumdrop Jelly',3,3200,.6,'squid','#4caf50','#9ad85a','#1f6a3a'],
-['lostcart','Lost Game Cartridge',4,9500,.3,'can','#8a8a98','#ffcc33','#3a3560'],
-['glitchfish','Glitch Fish',5,65000,5,'long','#00ffd0','#ff00aa','#1d1440'],
-['pantryking','The Pantry King',6,900000,4000,'whale','#ffcc33','#e8344e','#b3401a']]}];
+['krakenk','The Kraken King',6,12000000,80000,'giant','#1a5a6a','#8ad0c0','#0a3a48','',{y:'#ffd400',m:'#3a0612',w:'#f4f0e3'},1]]}];
 const FISH={};
 LOC.forEach((L,li)=>{L.fish=L.fish.map(a=>({id:a[0],n:a[1],r:a[2],v:a[3],kg:a[4],s:a[5],b:a[6],d:a[7],f:a[8],c:a[9]||'',x:a[10],boss:!!a[11],li})).sort((a,b)=>a.r-b.r);L.fish.forEach(f=>FISH[f.id]=f)});
-const TOTAL=Object.values(FISH).filter(f=>!LOC[f.li].secret).length;
+const TOTAL=Object.keys(FISH).length;
 
 const RODS=[
  {n:'Twig Rod',cost:0,luck:0,bar:.26,reel:1,bite:1,mut:1,c:'#8a6a3a'},
@@ -569,7 +566,7 @@ function rock(x,y,w){rect(x,y-w/2,w,w/2,'#5a606c');rect(x+1,y-w/2-1,w-2,1,'#7a80
 
 /* ---------- ambient life (not catchable) ---------- */
 const schools=[],amb={plane:-1,planeT:20,flock:-1,flockT:8,ff:[],ffT:5,tail:-1,tailT:25};
-const SCH_COL=[['#a8c8b0','#7a9a88'],['#d8e8f4','#ffe080','#a8c0d8'],['#ffffff','#ffd0e8'],['#5affd0','#8ab0ff'],['#d8e8f4','#a8c0d8'],['#ffd04a','#ff8a2a'],['#7ae0d0','#ffd04a'],['#ff8ad8','#ffcc33']];
+const SCH_COL=[['#a8c8b0','#7a9a88'],['#d8e8f4','#ffe080','#a8c0d8'],['#ffffff','#ffd0e8'],['#5affd0','#8ab0ff'],['#d8e8f4','#a8c0d8'],['#ffd04a','#ff8a2a'],['#7ae0d0','#ffd04a']];
 function newSchool(x){const n=6+Math.random()*10|0,dir=x<0?1:-1,cs=SCH_COL[S.loc];return{x,y:WY+16+Math.random()*(FL-WY-40),dir,sp:18+Math.random()*16,n,ph:Math.random()*6,col:cs[Math.random()*cs.length|0],m:Array.from({length:n},(_,i)=>[(i%4)*6+Math.random()*3,((i/4)|0)*4+Math.random()*2-((n/8)|0)*2])}}
 function updAmb(dt){
  for(let i=schools.length-1;i>=0;i--){const c=schools[i];const flee=G.boss?3:1;if(G.boss)c.dir=c.x<W/2?-1:1;c.x+=c.dir*c.sp*flee*dt;c.y+=Math.sin(T*.8+c.ph)*dt*4;if(c.x<-80||c.x>W+80)schools.splice(i,1)}
@@ -656,7 +653,7 @@ function drawBg(li){
 
 /* ---------- water ---------- */
 const PEB0=[['#6a6a5a','#8a8a72','#4a4a3e'],['#c8ac64','#f0dca0','#a88a4a'],['#d8d0f0','#ffffff','#b8b0e0'],['#2a2838','#3a3850','#1a1828']];
-const PEB=[...PEB0,['#e0ecf8','#ffffff','#a8c0d8'],['#3a2a2a','#5a3a2a','#ff7a2a'],['#7a7a88','#9a9aa8','#5a5a68'],['#b46bff','#ff8ad8','#ffcc33']];
+const PEB=[...PEB0,['#e0ecf8','#ffffff','#a8c0d8'],['#3a2a2a','#5a3a2a','#ff7a2a'],['#7a7a88','#9a9aa8','#5a5a68']];
 function drawWater(li){
  const L=LOC[li],dep=FL-WY,NB=16,bh=dep/NB,ca=hx(L.water),cb=hx(L.deep),mix=t=>'#'+ca.map((v,i)=>Math.round(v+(cb[i]-v)*t).toString(16).padStart(2,'0')).join('');
  for(let b=0;b<NB;b++){const t=Math.pow(b/(NB-1),.85),y=Math.round(WY+b*bh);rect(0,y,W,Math.ceil(bh)+1,mix(t));if(b){const tp=mix(Math.pow((b-1)/(NB-1),.85));for(let x=(b%2)*2;x<W;x+=4)rect(x,y,2,2,tp)}}
@@ -1202,7 +1199,7 @@ function drawIcon(cv,kind,i){const g=cv.getContext('2d'),R=(x,y,w,h,c)=>{g.fillS
   if(i===1){R(8,4,24,20,'#05060f');R(9,5,22,18,'#0a2a18');for(let k=1;k<4;k++){g.fillStyle='#1f6a3a';g.fillRect(9,5+k*4,22,1)}R(14,10,2,2,'#5fd068');R(24,16,2,2,'#5fd068');R(20,8,2,2,'#ffd34a');bline(g,20,22,28,8,'#5fd068',1)}
   if(i===2){for(let x=6;x<=34;x+=4)bline(g,x,4,x+(x-20)*.2,24,'#c8b890',1);for(let y=4;y<=24;y+=4)R(5,y,31,1,'#c8b890');R(4,3,33,2,'#8a5e36')}}
  else if(kind==='code'){R(8,6,24,18,'#05060f');R(9,7,22,16,'#ffc83d');R(9,7,22,2,'#ffe58a');R(12,12,16,6,'#b07a10');for(let k=0;k<4;k++)R(13+k*4,14,2,2,'#ffe58a')}}
-const CODES={THINGBELOW:{multi:true,d:'Something massive is on your line...',fn:()=>giveCatch('thing',5,2.3)},SUPERSWEE:{multi:true,d:'Something... human... is on your line.',fn:()=>giveCatch('humanfish',-1,1.9)},BIGONE:{multi:true,d:'The water goes quiet... cast your line.',fn:()=>{S.bossNext=true;closeP();say('THE WATER GOES QUIET... CAST YOUR LINE.')}},CORALCOAST:{multi:true,d:'Rowboat unlocked! Sailing to Coral Coast...',fn:()=>seaCode(1)},CLOUDLAGOON:{multi:true,d:'Sky Skiff unlocked! Sailing to Cloud Lagoon...',fn:()=>seaCode(2)},FROZENFJORD:{multi:true,d:'Ice Breaker unlocked! Sailing to the Frozen Fjord...',fn:()=>seaCode(4)},LAVALAKE:{multi:true,d:'Lava Skiff unlocked! Sailing to the Lava Lake...',fn:()=>seaCode(5)},SUNKENCITY:{multi:true,d:'Submarine unlocked! Sailing to the Sunken City...',fn:()=>seaCode(6)},THEABYSS:{multi:true,d:'Abyss Cruiser unlocked! Sailing to The Abyss...',fn:()=>seaCode(3)},PANTRYCOINS:{d:'$1,000 from the Pixel Pantry!',fn:()=>{S.coins+=1000;SFX.coin()}},PIXELPOND:{multi:true,d:'Secret spot unlocked! Sailing to Pixel Pond...',fn:()=>{S.pixelpond=true;const i=LOC.findIndex(L=>L.secret);closeP();if(S.loc!==i&&['idle','card'].includes(G.st)){$('card').hidden=true;G.st='travel';G.trT=0;G.trTo=i;SFX.sail()}save()}},PANTRYDUCK:{d:'Something squeaky is on your line...',fn:()=>giveCatch('duck',-1,1.6)},STARTER:{d:'$250 to get you going.',fn:()=>{S.coins+=250;SFX.coin()}}};
+const CODES={THINGBELOW:{multi:true,d:'Something massive is on your line...',fn:()=>giveCatch('thing',5,2.3)},SUPERSWEE:{multi:true,d:'Something... human... is on your line.',fn:()=>giveCatch('humanfish',-1,1.9)},BIGONE:{multi:true,d:'The water goes quiet... cast your line.',fn:()=>{S.bossNext=true;closeP();say('THE WATER GOES QUIET... CAST YOUR LINE.')}},CORALCOAST:{multi:true,d:'Rowboat unlocked! Sailing to Coral Coast...',fn:()=>seaCode(1)},CLOUDLAGOON:{multi:true,d:'Sky Skiff unlocked! Sailing to Cloud Lagoon...',fn:()=>seaCode(2)},FROZENFJORD:{multi:true,d:'Ice Breaker unlocked! Sailing to the Frozen Fjord...',fn:()=>seaCode(4)},LAVALAKE:{multi:true,d:'Lava Skiff unlocked! Sailing to the Lava Lake...',fn:()=>seaCode(5)},SUNKENCITY:{multi:true,d:'Submarine unlocked! Sailing to the Sunken City...',fn:()=>seaCode(6)},THEABYSS:{multi:true,d:'Abyss Cruiser unlocked! Sailing to The Abyss...',fn:()=>seaCode(3)},PANTRYCOINS:{d:'$1,000 from the Pixel Pantry!',fn:()=>{S.coins+=1000;SFX.coin()}},PANTRYDUCK:{d:'Something squeaky is on your line...',fn:()=>giveCatch('duck',-1,1.6)},STARTER:{d:'$250 to get you going.',fn:()=>{S.coins+=250;SFX.coin()}}};
 function redeem(v){const k=String(v||'').trim().toUpperCase().replace(/\s+/g,''),m=$('codeMsg');S.codes=S.codes||[];
  if(!k){m.textContent='Type a code first.';return}
  if(!CODES[k]){m.textContent='That code doesn\u2019t work.';m.style.color='#ff8a5a';SFX.miss();return}
@@ -1212,10 +1209,10 @@ function seaCode(i){S.boat=Math.max(S.boat,i);closeP();if(S.loc!==i&&['idle','ca
 function giveCatch(id,m,r){const f=FISH[id],mu=MUT[m];closeP();G.c={f,m,r,kg:f.kg*r*(mu&&mu.kg?mu.kg:1),odds:(f.r===7?2500000:4000)*(mu?1/mu.p:1)};G.forced=true;G.bx=W-210;G.hy=hookY();G.sx=G.bx-4;G.st='bite';G.biteT=999;G.dip=3;splash(G.bx);SFX.bite();shake=.6;banner((G.c.f.r===7?'<span style="color:#ff5ad8;text-shadow:0 0 8px #ff5ad8">SOMETHING SWEE</span>':'<span class="rb">SOMETHING MASSIVE</span>')+' is on your line! Click to reel!',2500)}
 function renderBoat(){
  $('mt').textContent='Sail somewhere';
- $('mb').innerHTML=`<div class="card2">${LOC.map((L,i)=>{const n=L.fish.length,got=L.fish.filter(f=>S.book[f.id]).length;if(L.secret){if(!S.pixelpond)return '';return `<div class="item" style="border-color:#b46bff"><h3 style="color:#ff8ad8">\u2605 ${L.n}</h3><p>A secret spot from the Pixel Pantry. ${got}/${n} found here.</p>${S.loc===i?'<button class="btn" disabled>You are here</button>':`<button class="btn go" data-a="sail" data-i="${i}">Sail here</button>`}</div>`}return `<div class="item"><h3>${L.n}</h3><p>${i?'Needs the '+BOATS[i].n+'.':'Your home dock.'} ${got}/${n} found here.</p>${S.loc===i?'<button class="btn" disabled>You are here</button>':S.boat>=i?`<button class="btn go" data-a="sail" data-i="${i}">Sail here</button>`:`<button class="btn" data-a="tab2" data-i="2">Get the ${BOATS[i].n} in the shop</button>`}</div>`}).join('')}</div>`}
+ $('mb').innerHTML=`<div class="card2">${LOC.map((L,i)=>{const n=L.fish.length,got=L.fish.filter(f=>S.book[f.id]).length;return `<div class="item"><h3>${L.n}</h3><p>${i?'Needs the '+BOATS[i].n+'.':'Your home dock.'} ${got}/${n} found here.</p>${S.loc===i?'<button class="btn" disabled>You are here</button>':S.boat>=i?`<button class="btn go" data-a="sail" data-i="${i}">Sail here</button>`:`<button class="btn" data-a="tab2" data-i="2">Get the ${BOATS[i].n} in the shop</button>`}</div>`}).join('')}</div>`}
 function renderBook(){
  $('mt').textContent='Collection book';
- const tabs=LOC.map((L,i)=>L.secret&&!S.pixelpond?'':`<button class="btn ${tab===i?'on':''}" data-a="tab" data-i="${i}">${L.n} ${L.fish.filter(f=>S.book[f.id]).length}/${L.fish.length}</button>`).join('');
+ const tabs=LOC.map((L,i)=>`<button class="btn ${tab===i?'on':''}" data-a="tab" data-i="${i}">${L.n} ${L.fish.filter(f=>S.book[f.id]).length}/${L.fish.length}</button>`).join('');
  const L=LOC[Math.min(tab,LOC.length-1)],cond={night:'Night only',day:'Daytime only',rain:'Rain or storm',storm:'Storms only'};
  $('mb').innerHTML=`<div class="tabs">${tabs}</div><div class="grid">${L.fish.map(f=>{const b=S.book[f.id];return `<div class="tile"><canvas width="100" height="60" data-f="${f.id}" data-m="-1" ${b?'':'data-s="1"'}></canvas><b${b?rarCls(f.r)+rarSty(f.r):''}>${b?esc(f.n):'???'}</b><span${rarCls(f.r)}${rarSty(f.r)}>${RAR[f.r].n}</span>${f.boss?'<br><span style="color:#ff5a5a">BOSS \u00b7 1 in 1,000 casts</span>':''}${f.c?`<br><span style="color:var(--dim)">${cond[f.c]}</span>`:''}${f.r>3?`<br><span style="color:var(--dim)">Needs ${SINK[CAPZ.findIndex(c=>c>=f.r)].n}</span>`:''}${b?`<br>Caught ${b.n} · best ${kgs(b.best)}${b.muts.length?'<br>'+b.muts.map(m=>MUT[m].n).join(', '):''}`:''}</div>`}).join('')}</div>`;
  paintCanvases()}
